@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #eef2f7;
+  --surface: #ffffff;
+  --stage: #e1e9f2;
+  --ink: #0d233a;
+  --muted: #4f5f76;
+  --line: #d6dfea;
+  --ghost: #e8edf3;
+  --ghost-strong: #c9d5e2;
+  --accent: #4169e1;
+  --accent-soft: #e8eefb;
+  --on-accent: #ffffff;
+  --hero: #0d233a;
+  --hero-tint: #a5c1dc;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #06111e;
+  --surface: #0d233a;
+  --stage: #0a1c30;
+  --ink: #f4f2ee;
+  --muted: #9db0c6;
+  --line: #1d3653;
+  --ghost: #163049;
+  --ghost-strong: #234264;
+  --accent: #6d8fef;
+  --accent-soft: #16305c;
+  --on-accent: #06111e;
+  --hero: #081a2d;
+  color-scheme: dark;
+}
+
+/* Acento alternativo: morado */
+:root[data-accent='violet'] {
+  --accent: #4f46e5;
+  --accent-soft: #eeedfd;
+  --hero: #1c1648;
+  --hero-tint: #c9c6ff;
+}
+:root.dark[data-accent='violet'] {
+  --accent: #8b8cff;
+  --accent-soft: #1d1d3a;
+  --hero: #120e30;
+}
+
+/* Componentes del hero: siempre claros sobre el navy */
+.tokens-light {
+  --bg: #eef2f7;
+  --surface: #ffffff;
+  --stage: #e1e9f2;
+  --ink: #0d233a;
+  --muted: #4f5f76;
+  --line: #d6dfea;
+  --ghost: #e8edf3;
+  --ghost-strong: #c9d5e2;
+  --accent: #4169e1;
+  --accent-soft: #e8eefb;
+  --on-accent: #ffffff;
+  color-scheme: light;
+}
+:root[data-accent='violet'] .tokens-light {
+  --accent: #4f46e5;
+  --accent-soft: #eeedfd;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-stage: var(--stage);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-ghost: var(--ghost);
+  --color-ghost-strong: var(--ghost-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-hero: var(--hero);
+  --color-hero-tint: var(--hero-tint);
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-fade-in: fade-in 0.5s var(--ease-soft) both;
+  --animate-pop: pop 0.5s var(--ease-soft) both;
+  --animate-blink: blink 1s steps(1) infinite;
+  --animate-ripple: ripple 1.6s var(--ease-soft) infinite;
+  --animate-ring: ring 0.7s ease both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-word: word 0.7s var(--ease-soft) both;
+  --animate-draw: draw 0.8s var(--ease-soft) 0.15s both;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop {
+    0% { opacity: 0; transform: scale(0.6); }
+    60% { opacity: 1; transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+  @keyframes ripple {
+    0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 45%, transparent); }
+    100% { box-shadow: 0 0 0 14px transparent; }
+  }
+  @keyframes float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -14px; }
+  }
+  @keyframes word {
+    from { opacity: 0; translate: 0 35%; filter: blur(10px); }
+    to { opacity: 1; translate: 0 0; filter: blur(0); }
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes ring {
+    0%, 100% { rotate: 0deg; }
+    20% { rotate: 16deg; }
+    40% { rotate: -12deg; }
+    60% { rotate: 8deg; }
+    80% { rotate: -4deg; }
+  }
+}
+
+@utility bg-dots {
+  background-image: radial-gradient(var(--ghost-strong) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+@utility hero-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 15%, transparent 75%);
+}
+
+/* Desplazable pero sin barra visible */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility skeleton {
+  background: linear-gradient(90deg, var(--ghost) 25%, var(--ghost-strong) 50%, var(--ghost) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: var(--accent) var(--bg);
+}
+
+/* Barra de scroll general con el color de acento */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--accent) 80%, var(--ink));
+}
+
+@layer base {
+  .font-display {
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+}
+
+body {
+  @apply bg-bg font-sans text-ink antialiased;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 25%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
