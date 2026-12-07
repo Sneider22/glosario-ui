@@ -1,11 +1,13 @@
 import { Fragment } from 'react'
+import { useTx } from '../i18n'
 import { useLoop } from '../hooks/useLoop'
 import { IconCheck, IconChevron, IconFile, IconHeart, IconHome, IconImage, IconPlus, IconSearch, IconUser } from '../components/icons'
 import { Ghost, Line, Phone, Screen, Stage, cn } from './kit'
 
 export function NavbarDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(3, 1200)
-  const links = ['Inicio', 'Servicios', 'Contacto']
+  const links = [tx('Inicio', 'Home'), tx('Servicios', 'Services'), tx('Contacto', 'Contact')]
   return (
     <Screen ref={ref}>
       <div className="flex h-8 items-center justify-between border-b border-accent/20 bg-accent-soft px-2.5">
@@ -37,6 +39,7 @@ export function NavbarDemo() {
 }
 
 export function HamburgerDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(2, 1600)
   const open = step === 1
   const bar = 'absolute h-[2px] w-3.5 rounded-full bg-accent'
@@ -57,7 +60,7 @@ export function HamburgerDemo() {
           open ? 'opacity-100' : '-translate-y-3 opacity-0',
         )}
       >
-        {['Inicio', 'Menú', 'Reservas', 'Contacto'].map((l, i) => (
+        {[tx('Inicio', 'Home'), tx('Menú', 'Menu'), tx('Reservas', 'Bookings'), tx('Contacto', 'Contact')].map((l, i) => (
           <div
             key={l}
             className={cn(
@@ -116,8 +119,9 @@ export function SidebarDemo() {
 }
 
 export function BreadcrumbDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(4, 1000)
-  const crumbs = ['Inicio', 'Tienda', 'Zapatos']
+  const crumbs = [tx('Inicio', 'Home'), tx('Tienda', 'Shop'), tx('Zapatos', 'Shoes')]
   const count = Math.min(step + 1, 3)
   return (
     <Screen ref={ref}>
@@ -149,8 +153,9 @@ export function BreadcrumbDemo() {
 }
 
 export function TabsDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(3, 1400)
-  const tabs = ['Resumen', 'Detalles', 'Reseñas']
+  const tabs = [tx('Resumen', 'Overview'), tx('Detalles', 'Details'), tx('Reseñas', 'Reviews')]
   return (
     <Screen ref={ref}>
       <div className="relative flex border-b border-line px-2">
@@ -231,10 +236,11 @@ export function PaginationDemo() {
 }
 
 export function DropdownDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(5, 900)
   const open = step >= 1 && step <= 3
   const hover = step - 1
-  const items = ['Perfil', 'Ajustes', 'Cerrar sesión']
+  const items = [tx('Perfil', 'Profile'), tx('Ajustes', 'Settings'), tx('Cerrar sesión', 'Log out')]
   return (
     <Screen ref={ref}>
       <div className="flex h-8 items-center justify-between border-b border-line px-2.5">
@@ -247,7 +253,7 @@ export function DropdownDemo() {
             )}
           >
             <span className="size-2.5 rounded-full bg-accent/60" />
-            Cuenta
+            {tx('Cuenta', 'Account')}
             <IconChevron className={cn('size-2.5 transition-transform duration-300', open && 'rotate-180')} />
           </span>
           <div
@@ -276,8 +282,9 @@ export function DropdownDemo() {
 }
 
 export function StepperDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(4, 1000)
-  const labels = ['Carrito', 'Envío', 'Pago']
+  const labels = [tx('Carrito', 'Cart'), tx('Envío', 'Shipping'), tx('Pago', 'Payment')]
   return (
     <Stage ref={ref}>
       <div className="flex w-60 items-start">

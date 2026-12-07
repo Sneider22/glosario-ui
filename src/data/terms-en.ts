@@ -1,0 +1,76 @@
+import type { CategoryId } from './terms'
+
+export const categoriesEn: Record<CategoryId, string> = {
+  navegacion: 'Navigation',
+  formularios: 'Forms & inputs',
+  capas: 'Overlays',
+  estados: 'States & feedback',
+  estructura: 'Layout',
+  contenido: 'Content blocks',
+}
+
+type Copy = { name: string; alias: string; description: string }
+
+export const termsEn: Record<string, Copy> = {
+  navbar: { name: 'Navbar', alias: 'Navigation bar', description: 'Top bar with the logo and the main links of the site.' },
+  hamburguesa: { name: 'Hamburger menu', alias: 'Menú hamburguesa', description: 'Three-line icon that opens the menu on small screens.' },
+  sidebar: { name: 'Sidebar', alias: 'Side panel', description: 'Column on one side with the navigation of an app or dashboard.' },
+  breadcrumb: { name: 'Breadcrumb', alias: 'Migas de pan', description: 'Trail that shows where you are within the site hierarchy.' },
+  tabs: { name: 'Tabs', alias: 'Pestañas', description: 'Switch between several views of content without leaving the page.' },
+  paginacion: { name: 'Pagination', alias: 'Paginación', description: 'Splits long lists into numbered pages.' },
+  dropdown: { name: 'Dropdown', alias: 'Menú desplegable', description: 'List of options that unfolds when you press a button.' },
+  stepper: { name: 'Stepper', alias: 'Step indicator', description: 'Shows which step you are on in a multi-stage process.' },
+  bottomnav: { name: 'Bottom navigation', alias: 'Tab bar', description: 'Navigation fixed at the bottom with icons, typical of mobile apps.' },
+  fab: { name: 'FAB', alias: 'Floating action button', description: 'Floating round button for the main action of the screen.' },
+
+  boton: { name: 'Button', alias: 'Botón', description: 'Triggers an action when pressed; it has variants based on its importance.' },
+  select: { name: 'Select', alias: 'Selector', description: 'Field for picking one option from a closed list.' },
+  toggle: { name: 'Toggle', alias: 'Switch', description: 'Turns an option on or off, like light and dark mode.' },
+  checkbox: { name: 'Checkbox', alias: 'Casilla de verificación', description: 'Lets you tick several options independently.' },
+  radio: { name: 'Radio button', alias: 'Botón de opción', description: 'Lets you choose a single option within a group.' },
+  input: { name: 'Input', alias: 'Text field', description: 'Box where the user types a value: name, email, password.' },
+  slider: { name: 'Slider', alias: 'Range input', description: 'Pick a value by dragging a handle along a bar.' },
+  formulario: { name: 'Form', alias: 'Formulario', description: 'Set of fields that are filled in and submitted together.' },
+  buscador: { name: 'Search bar', alias: 'Buscador', description: 'Field for finding content by typing keywords.' },
+  autocompletado: { name: 'Autocomplete', alias: 'Autocompletado', description: 'Suggests options while you type in a field.' },
+  datepicker: { name: 'Date picker', alias: 'Selector de fecha', description: 'Drop-down calendar for choosing a date without typing it.' },
+  upload: { name: 'File upload', alias: 'Drag & drop', description: 'Area where you drag or choose files to upload them.' },
+  rating: { name: 'Rating', alias: 'Valoración', description: 'Stars for rating something or showing its score.' },
+  chip: { name: 'Chip', alias: 'Tag', description: 'Small label for filtering, categorizing or showing a selection.' },
+
+  modal: { name: 'Modal', alias: 'Dialog', description: 'Window on top of the page that blocks the background until answered.' },
+  popup: { name: 'Pop-up', alias: 'Ventana emergente', description: 'Appears on its own to grab attention: offers, notices, sign-ups.' },
+  tooltip: { name: 'Tooltip', alias: 'Globo de ayuda', description: 'Short text that appears when hovering over an element.' },
+  toast: { name: 'Toast', alias: 'Notification', description: 'Temporary message in a corner that confirms an action.' },
+  drawer: { name: 'Drawer', alias: 'Slide-over panel', description: 'Panel that slides in from an edge of the screen, like a cart.' },
+  cookies: { name: 'Cookie banner', alias: 'Banner de cookies', description: 'Notice asking you to accept the site’s use of cookies.' },
+  lightbox: { name: 'Lightbox', alias: 'Image viewer', description: 'Enlarges an image over the page to see it in full size.' },
+
+  spinner: { name: 'Spinner', alias: 'Loading indicator', description: 'Animation that shows something is loading.' },
+  skeleton: { name: 'Skeleton', alias: 'Skeleton screen', description: 'Grey shapes that preview the content while it loads.' },
+  progreso: { name: 'Progress bar', alias: 'Barra de progreso', description: 'Shows how much is left to finish a task.' },
+  badge: { name: 'Badge', alias: 'Insignia', description: 'Small label or counter on top of another element.' },
+  alert: { name: 'Alert', alias: 'Aviso', description: 'Highlighted message within the page: success, info, warning or error.' },
+  empty: { name: 'Empty state', alias: 'Estado vacío', description: 'What is shown when there is no content yet, with an action to start.' },
+  error: { name: 'Error page', alias: '404 · 500', description: 'Appears when something fails: page not found (404) or server error (500).' },
+
+  sticky: { name: 'Sticky header', alias: 'Header fijo', description: 'Header that stays at the top while you scroll.' },
+  footer: { name: 'Footer', alias: 'Pie de página', description: 'Closing section of the site with links, contact and legal info.' },
+  grid: { name: 'Grid', alias: 'Cuadrícula', description: 'System of rows and columns for arranging content.' },
+  responsive: { name: 'Responsive', alias: 'Adaptive design', description: 'The layout rearranges itself based on the screen size.' },
+  fold: { name: 'Above the fold', alias: 'First screen', description: 'Everything visible when the page opens, without scrolling.' },
+  bento: { name: 'Bento grid', alias: 'Cuadrícula bento', description: 'Blocks of different sizes fitted together like a bento box.' },
+  parallax: { name: 'Parallax', alias: 'Layered scrolling', description: 'Layers that move at different speeds when scrolling, adding depth.' },
+  infinite: { name: 'Infinite scroll', alias: 'Scroll infinito', description: 'Loads more content automatically when you reach the end.' },
+
+  hero: { name: 'Hero', alias: 'Hero section', description: 'First large block of the page, with the main message.' },
+  card: { name: 'Card', alias: 'Tarjeta', description: 'Compact container that groups an image, text and an action.' },
+  acordeon: { name: 'Accordion', alias: 'Acordeón', description: 'List of sections that expand and collapse.' },
+  carrusel: { name: 'Carousel', alias: 'Carrusel', description: 'Images or cards that slide within the same space.' },
+  cta: { name: 'CTA', alias: 'Call to action', description: 'Prominent button that invites the main next step.' },
+  avatar: { name: 'Avatar', alias: 'Profile picture', description: 'Image or initials that represent a user.' },
+  tabla: { name: 'Data table', alias: 'Tabla de datos', description: 'Rows and columns for viewing, sorting and comparing records.' },
+  pricing: { name: 'Pricing table', alias: 'Tabla de precios', description: 'Compares plans and prices to help choose one.' },
+  testimonios: { name: 'Testimonials', alias: 'Testimonios', description: 'Customer reviews that build trust.' },
+  timeline: { name: 'Timeline', alias: 'Línea de tiempo', description: 'Events ordered in time along a line.' },
+}

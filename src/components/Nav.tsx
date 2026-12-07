@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Group } from '../App'
 import { cn } from '../demos/kit'
+import { useUi } from '../i18n'
 import { IconArrowRight, IconChevron } from './icons'
 
 interface Props {
@@ -13,10 +14,11 @@ interface Props {
 
 export function Nav({ groups, active, onNavigate, accordion = false }: Props) {
   const [expanded, setExpanded] = useState<string | null>(null)
+  const ui = useUi()
 
   return (
-    <nav aria-label="Índice">
-      <p className="mb-2 pl-3 text-[13px] font-semibold text-ink">Índice</p>
+    <nav aria-label={ui.index}>
+      <p className="mb-2 pl-3 text-[13px] font-semibold text-ink">{ui.index}</p>
       <ol className="space-y-0.5">
         {groups.map((g) => {
           const current = g.id === active
@@ -73,7 +75,7 @@ export function Nav({ groups, active, onNavigate, accordion = false }: Props) {
                         tabIndex={open ? undefined : -1}
                         className="flex items-center gap-1.5 py-1.5 pl-11 pr-2 text-[13px] font-semibold text-accent"
                       >
-                        Ver toda la sección
+                        {ui.viewSection}
                         <IconArrowRight className="size-3" />
                       </a>
                     </li>

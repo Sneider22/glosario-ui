@@ -1,3 +1,4 @@
+import { useTx } from '../i18n'
 import { useLoop } from '../hooks/useLoop'
 import { Check } from '../demos/formularios'
 import { Cursor, cn } from '../demos/kit'
@@ -6,13 +7,14 @@ import { IconBell, IconCheck, IconChevron, IconMoon, IconSave, IconSun, IconX } 
 const card = 'rounded-2xl border border-line bg-surface shadow-[0_28px_55px_-22px_rgb(0_0_0/0.65)]'
 
 export function ToggleW() {
+  const tx = useTx()
   const { ref, step } = useLoop(2, 1800)
   const on = step === 1
   return (
     <div ref={ref} className={cn(card, 'flex items-center gap-4 px-4 py-3')}>
       <div>
-        <p className="text-[13px] font-semibold text-ink">Modo oscuro</p>
-        <p className="text-[11px] text-muted">{on ? 'Activado' : 'Desactivado'}</p>
+        <p className="text-[13px] font-semibold text-ink">{tx('Modo oscuro', 'Dark mode')}</p>
+        <p className="text-[11px] text-muted">{on ? tx('Activado', 'On') : tx('Desactivado', 'Off')}</p>
       </div>
       <span className={cn('flex h-7 w-12 items-center rounded-full p-0.5 transition-colors duration-500', on ? 'bg-accent' : 'bg-ghost-strong')}>
         <span className={cn('flex size-6 items-center justify-center rounded-full bg-white shadow transition-transform duration-500 ease-soft', on && 'translate-x-5')}>
@@ -24,6 +26,7 @@ export function ToggleW() {
 }
 
 export function ToastW() {
+  const tx = useTx()
   const { ref, step } = useLoop(3, 1400)
   const show = step >= 1
   return (
@@ -33,8 +36,8 @@ export function ToastW() {
           <IconCheck className="size-3.5" />
         </span>
         <div>
-          <p className="text-[13px] font-semibold text-ink">Cambios guardados</p>
-          <p className="text-[11px] text-muted">Hace un momento</p>
+          <p className="text-[13px] font-semibold text-ink">{tx('Cambios guardados', 'Changes saved')}</p>
+          <p className="text-[11px] text-muted">{tx('Hace un momento', 'Just now')}</p>
         </div>
         <IconX className="ml-2 size-3 text-muted" />
       </div>
@@ -43,11 +46,12 @@ export function ToastW() {
 }
 
 export function CheckboxW() {
+  const tx = useTx()
   const { ref, step } = useLoop(5, 800)
   const count = Math.min(step, 3)
   return (
     <div ref={ref} className={cn(card, 'space-y-2.5 px-4 py-3.5')}>
-      {['Diseñar', 'Programar', 'Publicar'].map((l, i) => (
+      {[tx('Diseñar', 'Design'), tx('Programar', 'Build'), tx('Publicar', 'Ship')].map((l, i) => (
         <div key={l} className={cn('flex items-center gap-2.5 text-[13px] transition-colors duration-300', i < count ? 'text-muted line-through' : 'text-ink')}>
           <Check on={i < count} />
           {l}
@@ -58,12 +62,13 @@ export function CheckboxW() {
 }
 
 export function SliderW() {
+  const tx = useTx()
   const { ref, step } = useLoop(4, 1200)
   const v = [30, 75, 50, 90][step]
   return (
     <div ref={ref} className={cn(card, 'w-56 px-4 py-3.5')}>
       <div className="mb-3 flex justify-between text-[12px]">
-        <span className="font-semibold text-ink">Volumen</span>
+        <span className="font-semibold text-ink">{tx('Volumen', 'Volume')}</span>
         <span className="font-medium tabular-nums text-muted">{v}%</span>
       </div>
       <div className="relative h-1.5 rounded-full bg-ghost">
@@ -78,6 +83,7 @@ export function SliderW() {
 }
 
 export function BadgeW() {
+  const tx = useTx()
   const { ref, step } = useLoop(5, 1000)
   const n = Math.min(step, 3)
   return (
@@ -91,14 +97,15 @@ export function BadgeW() {
         )}
       </span>
       <div>
-        <p className="text-[13px] font-semibold text-ink">Notificaciones</p>
-        <p className="text-[11px] text-muted">{n === 0 ? 'Todo al día' : `${n} nueva${n > 1 ? 's' : ''}`}</p>
+        <p className="text-[13px] font-semibold text-ink">{tx('Notificaciones', 'Notifications')}</p>
+        <p className="text-[11px] text-muted">{n === 0 ? tx('Todo al día', 'All caught up') : tx(`${n} nueva${n > 1 ? 's' : ''}`, `${n} new`)}</p>
       </div>
     </div>
   )
 }
 
 export function DropdownW() {
+  const tx = useTx()
   const { ref, step } = useLoop(5, 900)
   const open = step >= 1 && step <= 3
   const hover = step - 1
@@ -106,7 +113,7 @@ export function DropdownW() {
     <div ref={ref} className="relative w-44">
       <div className={cn(card, 'flex items-center gap-2 px-3 py-2.5 text-[13px] font-semibold text-ink')}>
         <span className="size-5 rounded-full bg-linear-to-br from-accent to-hero-tint" />
-        Mi cuenta
+        {tx('Mi cuenta', 'My account')}
         <IconChevron className={cn('ml-auto size-3.5 text-muted transition-transform duration-300', open && 'rotate-180')} />
       </div>
       <div
@@ -116,7 +123,7 @@ export function DropdownW() {
           open ? 'scale-100 opacity-100' : 'scale-95 opacity-0',
         )}
       >
-        {['Perfil', 'Ajustes', 'Cerrar sesión'].map((it, i) => (
+        {[tx('Perfil', 'Profile'), tx('Ajustes', 'Settings'), tx('Cerrar sesión', 'Log out')].map((it, i) => (
           <div key={it} className={cn('rounded-lg px-2.5 py-1.5 text-[12px] transition-colors duration-200', hover === i ? 'bg-accent-soft text-accent' : 'text-ink')}>
             {it}
           </div>
@@ -127,6 +134,7 @@ export function DropdownW() {
 }
 
 export function TooltipW() {
+  const tx = useTx()
   const { ref, step } = useLoop(3, 1200)
   const hover = step >= 1
   return (
@@ -137,7 +145,7 @@ export function TooltipW() {
           hover ? 'opacity-100' : 'translate-y-1 opacity-0',
         )}
       >
-        Guardar cambios
+        {tx('Guardar cambios', 'Save changes')}
       </div>
       <span className={cn(card, 'flex size-12 items-center justify-center transition-colors duration-300', hover ? 'text-accent' : 'text-muted')}>
         <IconSave className="size-5" />
@@ -147,22 +155,23 @@ export function TooltipW() {
   )
 }
 
-const EMAIL = 'hola@tuweb.com'
 
 export function InputW() {
+  const tx = useTx()
+  const EMAIL = tx('hola@tuweb.com', 'hi@yoursite.com')
   const { ref, step } = useLoop(EMAIL.length + 14, 110)
   const focused = step >= 2
   const typed = EMAIL.slice(0, Math.max(0, step - 3))
   return (
     <div ref={ref} className={cn(card, 'w-60 px-4 py-3.5')}>
-      <p className="mb-1.5 text-[12px] font-semibold text-ink">Correo electrónico</p>
+      <p className="mb-1.5 text-[12px] font-semibold text-ink">{tx('Correo electrónico', 'Email')}</p>
       <div
         className={cn(
           'flex h-9 items-center rounded-lg border bg-white px-2.5 text-[13px] transition-[border-color,box-shadow] duration-300',
           focused ? 'border-accent ring-4 ring-accent/15' : 'border-line',
         )}
       >
-        {typed ? <span className="text-ink">{typed}</span> : !focused && <span className="text-muted">tu@correo.com</span>}
+        {typed ? <span className="text-ink">{typed}</span> : !focused && <span className="text-muted">{tx('tu@correo.com', 'you@mail.com')}</span>}
         {focused && <span className="ml-px h-4 w-px animate-blink bg-accent" />}
       </div>
     </div>

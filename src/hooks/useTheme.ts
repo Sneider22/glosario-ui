@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 
 export function useTheme() {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
@@ -13,17 +13,26 @@ export function useTheme() {
 
 export type Accent = 'blue' | 'violet'
 
+// Estado global del acento: varios selectores (header y menú móvil) se mantienen sincronizados.
+// Siempre arranca en azul; el cambio dura solo la visita.
+const accentListeners = new Set<() => void>()
+const readAccent = (): Accent => (document.documentElement.dataset.accent === 'violet' ? 'violet' : 'blue')
+
+function writeAccent(a: Accent) {
+  const root = document.documentElement
+  if (a === 'violet') root.dataset.accent = 'violet'
+  else delete root.dataset.accent
+  accentListeners.forEach((l) => l())
+}
+
+function subscribeAccent(cb: () => void) {
+  accentListeners.add(cb)
+  return () => {
+    accentListeners.delete(cb)
+  }
+}
+
 export function useAccent() {
-  const [accent, setAccent] = useState<Accent>(() =>
-    document.documentElement.dataset.accent === 'violet' ? 'violet' : 'blue',
-  )
-
-  useEffect(() => {
-    const root = document.documentElement
-    if (accent === 'violet') root.dataset.accent = 'violet'
-    else delete root.dataset.accent
-    localStorage.setItem('accent', accent)
-  }, [accent])
-
-  return [accent, setAccent] as const
+  const accent = useSyncExternalStore(subscribeAccent, readAccent)
+  return [accent, writeAccent] as const
 }

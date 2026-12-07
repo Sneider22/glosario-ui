@@ -1,20 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
-import { useAccent, useTheme, type Accent } from '../hooks/useTheme'
-import { categories, type Term } from '../data/terms'
+import { useTheme } from '../hooks/useTheme'
+import type { Term } from '../data/terms'
+import { useCatalog } from '../data/catalog'
 import { search, splitMatch, type Match } from '../data/search'
+import { useUi } from '../i18n'
 import { cn } from '../demos/kit'
+import { AccentSwitch, LangSwitch } from './Switches'
 import { IconArrowRight, IconMenu, IconMoon, IconSearch, IconSun, IconX } from './icons'
-
-const accents: { id: Accent; color: string; label: string }[] = [
-  { id: 'blue', color: '#4169e1', label: 'Acento azul' },
-  { id: 'violet', color: '#4f46e5', label: 'Acento morado' },
-]
-
-const fieldLabel: Record<Match['field'], string> = {
-  name: 'Nombre',
-  alias: 'También se dice',
-  description: 'En la descripción',
-}
 
 function Highlight({ text, query }: { text: string; query: string }) {
   const parts = splitMatch(text, query)
@@ -44,12 +36,14 @@ interface Props {
 
 export function Header({ query, onQuery, onMenu, onPick }: Props) {
   const [dark, toggle] = useTheme()
-  const [accent, setAccent] = useAccent()
+  const ui = useUi()
+  const { categories, terms } = useCatalog()
+  const fieldLabel: Record<Match['field'], string> = { name: ui.fieldName, alias: ui.fieldAlias, description: ui.fieldDescription }
   const input = useRef<HTMLInputElement>(null)
   const [focused, setFocused] = useState(false)
   const [cursor, setCursor] = useState(0)
 
-  const results = useMemo(() => search(query, 3), [query])
+  const results = useMemo(() => search(query, terms, 3), [query, terms])
   const open = focused && query.trim().length > 0
 
   useEffect(() => setCursor(0), [query])
@@ -100,7 +94,7 @@ export function Header({ query, onQuery, onMenu, onPick }: Props) {
         <button
           type="button"
           onClick={onMenu}
-          aria-label="Abrir índice"
+          aria-label={ui.openIndex}
           className="-ml-1.5 rounded-md p-1.5 text-muted transition-colors hover:text-ink lg:hidden"
         >
           <IconMenu className="size-5" />
@@ -108,7 +102,7 @@ export function Header({ query, onQuery, onMenu, onPick }: Props) {
 
         <a
           href="#"
-          aria-label="Ir al inicio"
+          aria-label={ui.goHome}
           onClick={(e) => {
             e.preventDefault()
             window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -120,7 +114,7 @@ export function Header({ query, onQuery, onMenu, onPick }: Props) {
 
         <div className="relative ml-auto w-full max-w-xs">
           <label className="relative block">
-            <span className="sr-only">Buscar componente</span>
+            <span className="sr-only">{ui.searchLabel}</span>
             <IconSearch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
             <input
               ref={input}
@@ -129,7 +123,7 @@ export function Header({ query, onQuery, onMenu, onPick }: Props) {
               onFocus={() => setFocused(true)}
               onBlur={() => setFocused(false)}
               onKeyDown={onInputKey}
-              placeholder="Buscar componente…"
+              placeholder={ui.searchPlaceholder}
               role="combobox"
               aria-expanded={open}
               aria-controls="search-suggestions"
@@ -142,7 +136,7 @@ export function Header({ query, onQuery, onMenu, onPick }: Props) {
             <button
               type="button"
               onClick={() => onQuery('')}
-              aria-label="Limpiar búsqueda"
+              aria-label={ui.clearSearch}
               className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-muted hover:text-ink"
             >
               <IconX className="size-3.5" />
@@ -161,7 +155,7 @@ export function Header({ query, onQuery, onMenu, onPick }: Props) {
             )}
           >
             {results.length > 0 ? (
-              <ul id="search-suggestions" role="listbox" aria-label="Sugerencias" className="p-1.5">
+              <ul id="search-suggestions" role="listbox" aria-label={ui.suggestions} className="p-1.5">
                 {results.map((m, i) => {
                   const cat = categories.find((c) => c.id === m.term.category)!
                   const on = i === cursor
@@ -200,34 +194,18 @@ export function Header({ query, onQuery, onMenu, onPick }: Props) {
                 })}
               </ul>
             ) : (
-              <p className="px-4 py-5 text-center text-sm text-muted">Sin coincidencias para “{query.trim()}”</p>
+              <p className="px-4 py-5 text-center text-sm text-muted">{ui.noMatchesFor} “{query.trim()}”</p>
             )}
           </div>
         </div>
 
-        <div role="radiogroup" aria-label="Color de acento" className="hidden shrink-0 items-center gap-0.5 rounded-lg border border-line bg-surface p-1 sm:flex">
-          {accents.map((a) => (
-            <button
-              key={a.id}
-              type="button"
-              role="radio"
-              aria-checked={accent === a.id}
-              aria-label={a.label}
-              onClick={() => setAccent(a.id)}
-              className={cn('flex size-7 items-center justify-center rounded-md transition-colors', accent === a.id ? 'bg-ghost' : 'hover:bg-ghost/60')}
-            >
-              <span
-                className={cn('size-3.5 rounded-full transition-transform duration-300', accent === a.id ? 'scale-110' : 'scale-90 opacity-60')}
-                style={{ background: a.color }}
-              />
-            </button>
-          ))}
-        </div>
+        <LangSwitch className="hidden lg:flex" />
+        <AccentSwitch className="hidden sm:flex" />
 
         <button
           type="button"
           onClick={toggle}
-          aria-label={dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+          aria-label={dark ? ui.toLight : ui.toDark}
           className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors hover:text-ink"
         >
           {dark ? <IconSun className="size-4" /> : <IconMoon className="size-4" />}

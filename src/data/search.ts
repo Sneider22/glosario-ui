@@ -1,4 +1,4 @@
-import { terms, type Term } from './terms'
+import type { Term } from './terms'
 
 export const normalize = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
 
@@ -30,10 +30,10 @@ export function scoreTerm(t: Term, q: string): Match | null {
   return null
 }
 
-export function search(query: string, limit = 5): Match[] {
+export function search(query: string, list: Term[], limit = 5): Match[] {
   const q = normalize(query.trim())
   if (!q) return []
-  return terms
+  return list
     .map((t) => scoreTerm(t, q))
     .filter((m): m is Match => m !== null)
     .sort((a, b) => b.score - a.score || a.term.name.localeCompare(b.term.name, 'es'))

@@ -1,3 +1,4 @@
+import { useTx } from '../i18n'
 import { useLoop, useOverflow } from '../hooks/useLoop'
 import { IconMenu } from '../components/icons'
 import { Ghost, Line, Screen, Stage, cn } from './kit'
@@ -30,6 +31,7 @@ export function StickyDemo() {
 }
 
 export function FooterDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(2, 1800)
   const [inner, max] = useOverflow()
   return (
@@ -54,7 +56,7 @@ export function FooterDemo() {
               </div>
             ))}
           </div>
-          <p className="mt-2 border-t border-bg/15 pt-1 text-[7px] text-bg/50">© 2026 Mi Empresa</p>
+          <p className="mt-2 border-t border-bg/15 pt-1 text-[7px] text-bg/50">© 2026 {tx('Mi Empresa', 'My Company')}</p>
         </footer>
       </div>
     </Screen>
@@ -62,6 +64,7 @@ export function FooterDemo() {
 }
 
 export function GridDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(3, 1500)
   const cols = [2, 3, 6][step]
   const rowH = 30
@@ -84,16 +87,17 @@ export function GridDemo() {
           )
         })}
       </div>
-      <span className="absolute bottom-1.5 right-2.5 font-mono text-[9px] text-muted">{cols} columnas</span>
+      <span className="absolute bottom-1.5 right-2.5 font-mono text-[9px] text-muted">{cols} {tx('columnas', 'columns')}</span>
     </Screen>
   )
 }
 
 export function ResponsiveDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(3, 1700)
   const widths = ['100%', '62%', '32%']
   const cols = [3, 2, 1][step]
-  const label = ['Escritorio', 'Tablet', 'Móvil'][step]
+  const label = [tx('Escritorio', 'Desktop'), 'Tablet', tx('Móvil', 'Mobile')][step]
   return (
     <Stage ref={ref} className="flex-col gap-1.5">
       <div className="flex h-[118px] w-full justify-center">
@@ -204,6 +208,7 @@ export function InfiniteScrollDemo() {
 }
 
 export function AboveFoldDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(2, 1700)
   const on = step === 1
   return (
@@ -234,8 +239,8 @@ export function AboveFoldDemo() {
         />
       </div>
       <div className="flex h-[130px] flex-col justify-around text-[9px]">
-        <p className={cn('font-semibold text-accent transition-opacity duration-500', on ? 'opacity-100' : 'opacity-30')}>↑ Se ve al abrir</p>
-        <p className={cn('text-muted transition-opacity duration-500', on ? 'opacity-100' : 'opacity-30')}>↓ Requiere scroll</p>
+        <p className={cn('font-semibold text-accent transition-opacity duration-500', on ? 'opacity-100' : 'opacity-30')}>↑ {tx('Se ve al abrir', 'Visible on load')}</p>
+        <p className={cn('text-muted transition-opacity duration-500', on ? 'opacity-100' : 'opacity-30')}>↓ {tx('Requiere scroll', 'Needs scrolling')}</p>
       </div>
     </Stage>
   )

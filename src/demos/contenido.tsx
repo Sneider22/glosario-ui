@@ -1,8 +1,10 @@
+import { useTx } from '../i18n'
 import { useLoop } from '../hooks/useLoop'
 import { IconArrowRight, IconChevron, IconStar } from '../components/icons'
 import { Cursor, Line, Screen, Stage, cn } from './kit'
 
 export function HeroDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(8, 600)
   const r = Math.min(step, 4)
   const show = (k: number) =>
@@ -20,14 +22,14 @@ export function HeroDemo() {
       <div className="flex h-[calc(100%-1.25rem)] items-center gap-3 bg-accent-soft px-3">
         <div className="flex-1 space-y-1.5">
           <span className={cn('inline-block rounded-full bg-accent/15 px-1.5 py-px text-[7px] font-semibold tracking-wide text-accent', show(1))}>
-            NUEVO
+            {tx('NUEVO', 'NEW')}
           </span>
           <div className={cn('space-y-1', show(2))}>
             <div className="h-2.5 w-full rounded bg-ink/80" />
             <div className="h-2.5 w-3/4 rounded bg-ink/80" />
           </div>
           <Line className={cn('w-5/6 bg-ink/20', show(3))} />
-          <span className={cn('inline-flex rounded bg-accent px-2 py-1 text-[8px] font-semibold text-on-accent', show(4))}>Empezar</span>
+          <span className={cn('inline-flex rounded bg-accent px-2 py-1 text-[8px] font-semibold text-on-accent', show(4))}>{tx('Empezar', 'Get started')}</span>
         </div>
         <div className={cn('h-16 w-20 rounded-lg bg-linear-to-br from-accent to-accent/40', show(3))} />
       </div>
@@ -67,8 +69,9 @@ export function CardDemo() {
 }
 
 export function AccordionDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(3, 1400)
-  const qs = ['¿Hacen envíos?', '¿Cómo puedo pagar?', '¿Aceptan devoluciones?']
+  const qs = [tx('¿Hacen envíos?', 'Do you ship?'), tx('¿Cómo puedo pagar?', 'How can I pay?'), tx('¿Aceptan devoluciones?', 'Do you accept returns?')]
   return (
     <Stage ref={ref}>
       <div className="w-52 divide-y divide-line rounded-lg border border-line bg-surface">
@@ -131,6 +134,7 @@ export function CarouselDemo() {
 }
 
 export function CtaDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(3, 1100)
   const pressed = step === 2
   return (
@@ -143,7 +147,7 @@ export function CtaDemo() {
           pressed ? 'scale-95' : 'animate-ripple',
         )}
       >
-        Empieza gratis
+        {tx('Empieza gratis', 'Start for free')}
         <IconArrowRight className="size-3" />
       </span>
       <Cursor
@@ -162,6 +166,7 @@ const TEAM = [
 ]
 
 export function AvatarDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(6, 700)
   const n = Math.min(step + 1, 4)
   return (
@@ -197,7 +202,7 @@ export function AvatarDemo() {
             +5
           </span>
         </div>
-        <p className="mt-1.5 font-mono text-[9px] text-muted">{n === 4 ? 9 : n} en el equipo</p>
+        <p className="mt-1.5 font-mono text-[9px] text-muted">{n === 4 ? 9 : n} {tx('en el equipo', 'on the team')}</p>
       </div>
     </Stage>
   )
@@ -209,6 +214,7 @@ const ROWS = [
   { n: 'María Gil', s: 'Pagado', m: 240 },
   { n: 'Luis Pérez', s: 'Vencido', m: 60 },
 ]
+const STATUS_EN: Record<string, string> = { Pagado: 'Paid', Pendiente: 'Pending', Vencido: 'Overdue' }
 const STATUS: Record<string, string> = {
   Pagado: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
   Pendiente: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
@@ -216,6 +222,7 @@ const STATUS: Record<string, string> = {
 }
 
 export function DataTableDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(3, 1500)
   const idx = ROWS.map((_, i) => i)
   const order = step === 0 ? idx : [...idx].sort((a, b) => (step === 1 ? ROWS[b].m - ROWS[a].m : ROWS[a].m - ROWS[b].m))
@@ -225,10 +232,10 @@ export function DataTableDemo() {
     <Screen ref={ref}>
       <div className="px-2.5 pt-1.5 text-[8.5px]">
         <div className={cn(cols, 'border-b border-line pb-1 font-semibold text-muted')}>
-          <span>Cliente</span>
-          <span>Estado</span>
+          <span>{tx('Cliente', 'Customer')}</span>
+          <span>{tx('Estado', 'Status')}</span>
           <span className={cn('flex items-center justify-end gap-0.5 transition-colors', step > 0 && 'text-accent')}>
-            Monto
+            {tx('Monto', 'Amount')}
             <IconChevron className={cn('size-2.5 transition-transform duration-300', step === 2 && 'rotate-180', step === 0 && 'opacity-30')} />
           </span>
         </div>
@@ -241,35 +248,36 @@ export function DataTableDemo() {
             >
               <span className="truncate font-medium text-ink">{r.n}</span>
               <span>
-                <span className={cn('rounded-full px-1.5 py-px text-[7.5px] font-semibold', STATUS[r.s])}>{r.s}</span>
+                <span className={cn('rounded-full px-1.5 py-px text-[7.5px] font-semibold', STATUS[r.s])}>{tx(r.s, STATUS_EN[r.s])}</span>
               </span>
               <span className="text-right font-mono text-ink">${r.m}</span>
             </div>
           ))}
         </div>
-        <p className="mt-1.5 text-right font-mono text-[7.5px] text-muted">1–4 de 28</p>
+        <p className="mt-1.5 text-right font-mono text-[7.5px] text-muted">1–4 {tx('de', 'of')} 28</p>
       </div>
     </Screen>
   )
 }
 
 export function PricingDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(2, 2000)
   const yearly = step === 1
   const plans = [
-    { n: 'Básico', m: 9, y: 7, pop: false },
+    { n: tx('Básico', 'Basic'), m: 9, y: 7, pop: false },
     { n: 'Pro', m: 19, y: 15, pop: true },
-    { n: 'Empresa', m: 49, y: 39, pop: false },
+    { n: tx('Empresa', 'Business'), m: 49, y: 39, pop: false },
   ]
   return (
     <Stage ref={ref} className="flex-col gap-3">
       <div className="flex items-center gap-1.5 text-[9px] font-medium">
-        <span className={yearly ? 'text-muted' : 'text-ink'}>Mensual</span>
+        <span className={yearly ? 'text-muted' : 'text-ink'}>{tx('Mensual', 'Monthly')}</span>
         <span className={cn('flex h-3.5 w-6 items-center rounded-full p-0.5 transition-colors duration-300', yearly ? 'bg-accent' : 'bg-ghost-strong')}>
           <span className={cn('size-2.5 rounded-full bg-white shadow transition-transform duration-300 ease-soft', yearly && 'translate-x-2.5')} />
         </span>
         <span className={yearly ? 'text-ink' : 'text-muted'}>
-          Anual <span className="text-emerald-600 dark:text-emerald-400">-20%</span>
+          {tx('Anual', 'Yearly')} <span className="text-emerald-600 dark:text-emerald-400">-20%</span>
         </span>
       </div>
       <div className="flex items-end gap-1.5">
@@ -288,8 +296,8 @@ export function PricingDemo() {
             <p className="mt-1 font-display text-xl leading-none text-ink">
               <span key={`${p.n}-${step}`} className="inline-block animate-word">${yearly ? p.y : p.m}</span>
             </p>
-            <p className="font-mono text-[7px] text-muted">/mes</p>
-            <span className={cn('mt-1.5 block rounded py-0.5 text-[7.5px] font-semibold', p.pop ? 'bg-accent text-on-accent' : 'bg-ghost text-ink')}>Elegir</span>
+            <p className="font-mono text-[7px] text-muted">{tx('/mes', '/mo')}</p>
+            <span className={cn('mt-1.5 block rounded py-0.5 text-[7.5px] font-semibold', p.pop ? 'bg-accent text-on-accent' : 'bg-ghost text-ink')}>{tx('Elegir', 'Choose')}</span>
           </div>
         ))}
       </div>
@@ -298,12 +306,13 @@ export function PricingDemo() {
 }
 
 const REVIEWS = [
-  { n: 'María G.', r: 'Diseñadora', i: 'MG' },
-  { n: 'Carlos R.', r: 'Fundador', i: 'CR' },
-  { n: 'Ana P.', r: 'Desarrolladora', i: 'AP' },
+  { n: 'María G.', r: ['Diseñadora', 'Designer'], i: 'MG' },
+  { n: 'Carlos R.', r: ['Fundador', 'Founder'], i: 'CR' },
+  { n: 'Ana P.', r: ['Desarrolladora', 'Developer'], i: 'AP' },
 ]
 
 export function TestimonialsDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(3, 1800)
   const p = REVIEWS[step]
   return (
@@ -325,7 +334,7 @@ export function TestimonialsDemo() {
             <span className="flex size-6 items-center justify-center rounded-full bg-accent text-[8px] font-semibold text-on-accent">{p.i}</span>
             <div>
               <p className="text-[9.5px] font-semibold text-ink">{p.n}</p>
-              <p className="text-[8px] text-muted">{p.r}</p>
+              <p className="text-[8px] text-muted">{tx(p.r[0], p.r[1])}</p>
             </div>
           </div>
         </div>
@@ -340,13 +349,14 @@ export function TestimonialsDemo() {
 }
 
 const EVENTS = [
-  ['2019', 'La idea'],
-  ['2021', 'Primer cliente'],
-  ['2023', 'Equipo de 10'],
-  ['2026', 'Lanzamiento'],
+  ['2019', 'La idea', 'The idea'],
+  ['2021', 'Primer cliente', 'First client'],
+  ['2023', 'Equipo de 10', 'Team of 10'],
+  ['2026', 'Lanzamiento', 'Launch'],
 ]
 
 export function TimelineDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(6, 700)
   const p = Math.min(step, 4)
   const ROW = 28
@@ -358,7 +368,7 @@ export function TimelineDemo() {
           className="absolute left-[7px] w-0.5 rounded-full bg-accent transition-[height] duration-700 ease-soft"
           style={{ top: ROW / 2, height: ROW * Math.max(0, p - 1) }}
         />
-        {EVENTS.map(([y, t], i) => {
+        {EVENTS.map(([y, t, tEn], i) => {
           const on = i < p
           return (
             <div key={y} className="relative flex items-center gap-2" style={{ height: ROW }}>
@@ -370,7 +380,7 @@ export function TimelineDemo() {
                 style={{ left: -23 }}
               />
               <span className={cn('font-mono text-[9px] transition-colors duration-300', on ? 'text-accent' : 'text-muted')}>{y}</span>
-              <span className={cn('text-[10px] font-medium transition-colors duration-300', on ? 'text-ink' : 'text-muted')}>{t}</span>
+              <span className={cn('text-[10px] font-medium transition-colors duration-300', on ? 'text-ink' : 'text-muted')}>{tx(t, tEn)}</span>
             </div>
           )
         })}

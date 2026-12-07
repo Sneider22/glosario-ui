@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { categories, type Term } from '../data/terms'
+import type { Term } from '../data/terms'
+import { useCatalog } from '../data/catalog'
+import { useUi } from '../i18n'
 import { cn } from '../demos/kit'
 import { IconArrowRight, IconX } from './icons'
 import { ScaledDemo } from './ScaledDemo'
@@ -15,6 +17,8 @@ export function TermModal({ term, list, onClose, onSelect }: Props) {
   const [shown, setShown] = useState<Term | null>(term)
   const [visible, setVisible] = useState(false)
   const closeRef = useRef<HTMLButtonElement>(null)
+  const ui = useUi()
+  const { categories } = useCatalog()
   const returnFocus = useRef<HTMLElement | null>(null)
 
   // Montar / desmontar con transición
@@ -101,7 +105,7 @@ export function TermModal({ term, list, onClose, onSelect }: Props) {
               ref={closeRef}
               type="button"
               onClick={onClose}
-              aria-label="Cerrar"
+              aria-label={ui.close}
               className="-mr-2 -mt-2 rounded-lg p-2 text-muted transition-colors hover:bg-ghost hover:text-ink"
             >
               <IconX className="size-4" />
@@ -117,7 +121,7 @@ export function TermModal({ term, list, onClose, onSelect }: Props) {
 
             {related.length > 0 && (
               <div className="mt-5">
-                <p className="mb-2 text-[13px] font-semibold text-ink">Relacionados</p>
+                <p className="mb-2 text-[13px] font-semibold text-ink">{ui.related}</p>
                 <div className="flex flex-wrap gap-1.5 max-sm:[&>*:nth-child(n+7)]:hidden">
                   {related.map((r) => (
                     <button
@@ -135,15 +139,15 @@ export function TermModal({ term, list, onClose, onSelect }: Props) {
           </div>
 
           <div className="flex shrink-0 items-center justify-between gap-2 border-t border-line pt-4">
-            <button type="button" onClick={() => prev && onSelect(prev)} className={navBtn} aria-label="Término anterior">
+            <button type="button" onClick={() => prev && onSelect(prev)} className={navBtn} aria-label={ui.prevTerm}>
               <IconArrowRight className="size-3.5 rotate-180" />
-              <span className="hidden sm:inline">Anterior</span>
+              <span className="hidden sm:inline">{ui.previous}</span>
             </button>
             <span className="text-xs font-medium tabular-nums text-muted">
               {String(idx + 1).padStart(2, '0')} / {list.length}
             </span>
-            <button type="button" onClick={() => next && onSelect(next)} className={navBtn} aria-label="Término siguiente">
-              <span className="hidden sm:inline">Siguiente</span>
+            <button type="button" onClick={() => next && onSelect(next)} className={navBtn} aria-label={ui.nextTerm}>
+              <span className="hidden sm:inline">{ui.next}</span>
               <IconArrowRight className="size-3.5" />
             </button>
           </div>

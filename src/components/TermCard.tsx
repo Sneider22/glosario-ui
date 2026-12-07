@@ -1,8 +1,10 @@
 import type { Term } from '../data/terms'
 import { IconArrowRight } from './icons'
+import { useUi } from '../i18n'
 
 export function TermCard({ term, onOpen }: { term: Term; onOpen: (t: Term) => void }) {
   const { Demo } = term
+  const ui = useUi()
   return (
     <article id={`t-${term.id}`} className="scroll-mt-24">
       <button
@@ -13,7 +15,7 @@ export function TermCard({ term, onOpen }: { term: Term; onOpen: (t: Term) => vo
         <div className="relative h-44 border-b border-line bg-stage bg-dots p-4" aria-hidden>
           <Demo />
           <span className="absolute right-2.5 top-2.5 flex items-center gap-1 rounded-full bg-ink px-2 py-0.5 text-[10px] font-medium text-bg opacity-0 transition-[opacity,translate] duration-300 ease-soft -translate-y-1 group-hover:translate-y-0 group-hover:opacity-100">
-            Ver detalle <IconArrowRight className="size-2.5 -rotate-45" />
+            {ui.viewDetail} <IconArrowRight className="size-2.5 -rotate-45" />
           </span>
         </div>
         <div className="p-4">

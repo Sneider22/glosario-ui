@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { categories, terms, type Category, type Term } from './data/terms'
+import type { Category, Term } from './data/terms'
+import { useCatalog } from './data/catalog'
+import { useUi } from './i18n'
+import { AccentSwitch, LangSwitch } from './components/Switches'
 import { Header } from './components/Header'
 import { Nav } from './components/Nav'
 import { TermCard } from './components/TermCard'
@@ -18,6 +21,8 @@ export interface Group extends Category {
 export default function App() {
   const [query, setQuery] = useState('')
   const [navOpen, setNavOpen] = useState(false)
+  const ui = useUi()
+  const { categories, terms } = useCatalog()
 
   const groups = useMemo<Group[]>(() => {
     const q = normalize(query.trim())
@@ -25,7 +30,7 @@ export default function App() {
     return categories
       .map((c, index) => ({ ...c, index, terms: terms.filter((t) => t.category === c.id && match(t)) }))
       .filter((g) => g.terms.length > 0)
-  }, [query])
+  }, [query, categories, terms])
 
   const active = useScrollSpy(groups.map((g) => g.id))
   const closeNav = () => setNavOpen(false)
@@ -46,7 +51,7 @@ export default function App() {
   const list = useMemo(() => {
     const visible = groups.flatMap((g) => g.terms)
     return visible.length ? visible : terms
-  }, [groups])
+  }, [groups, terms])
   const current = terms.find((t) => t.id === openId) ?? null
 
   return (
@@ -66,7 +71,7 @@ export default function App() {
               <div className="mb-6 flex items-baseline gap-3 border-b border-line pb-3">
                 <span className="text-sm font-semibold tabular-nums text-accent">{String(g.index + 1).padStart(2, '0')}</span>
                 <h2 className="font-display text-3xl tracking-tight sm:text-4xl">{g.name}</h2>
-                <span className="ml-auto shrink-0 text-[13px] font-medium text-muted">{g.terms.length} términos</span>
+                <span className="ml-auto shrink-0 text-[13px] font-medium text-muted">{g.terms.length} {ui.terms}</span>
               </div>
               <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 {g.terms.map((t) => (
@@ -78,14 +83,14 @@ export default function App() {
 
           {groups.length === 0 && (
             <div className="mt-16 rounded-xl border border-dashed border-line p-12 text-center">
-              <p className="font-display text-2xl">Sin resultados</p>
-              <p className="mt-1 text-sm text-muted">Ningún término coincide con “{query}”.</p>
+              <p className="font-display text-2xl">{ui.noResults}</p>
+              <p className="mt-1 text-sm text-muted">{ui.noTermMatches} “{query}”.</p>
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 className="mt-5 rounded-lg bg-ink px-4 py-2 text-sm font-medium text-bg transition-opacity hover:opacity-85"
               >
-                Ver todo
+                {ui.viewAll}
               </button>
             </div>
           )}
@@ -111,13 +116,24 @@ export default function App() {
           <Nav key={String(navOpen)} groups={groups} active={active} onNavigate={closeNav} accordion />
           <div className="min-h-6 flex-1" />
 
+          <div className="mb-3 shrink-0 space-y-2.5 rounded-xl border border-line bg-surface p-3">
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-[13px] font-semibold text-ink">{ui.language}</span>
+              <LangSwitch />
+            </div>
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-[13px] font-semibold text-ink">{ui.color}</span>
+              <AccentSwitch />
+            </div>
+          </div>
+
           <div className="relative isolate flex shrink-0 items-center gap-3 overflow-hidden rounded-xl bg-hero px-3.5 py-3 text-[#f4f2ee] transition-colors duration-700">
             <div className="hero-grid absolute inset-0 -z-10" />
             <div className="absolute -right-8 -top-10 -z-10 size-28 rounded-full bg-accent/50 blur-3xl" />
             <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#f4f2ee] font-mono text-[13px] font-semibold text-hero">g/</span>
             <p className="font-display text-[15px] leading-tight">
-              <span className="block">Glosario de</span>
-              <span className="block text-hero-tint">componentes UI</span>
+              <span className="block">{ui.brandTop}</span>
+              <span className="block text-hero-tint">{ui.brandBottom}</span>
             </p>
           </div>
         </aside>

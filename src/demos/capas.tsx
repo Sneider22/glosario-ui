@@ -1,8 +1,10 @@
+import { useTx } from '../i18n'
 import { useLoop } from '../hooks/useLoop'
 import { IconCheck, IconChevron, IconSave, IconX } from '../components/icons'
 import { Cursor, Ghost, Line, Screen, Stage, cn } from './kit'
 
 export function ModalDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(2, 1800)
   const open = step === 1
   return (
@@ -17,14 +19,14 @@ export function ModalDemo() {
           )}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold text-ink">¿Eliminar archivo?</span>
+            <span className="text-[10px] font-semibold text-ink">{tx('¿Eliminar archivo?', 'Delete file?')}</span>
             <IconX className="size-2.5 text-muted" />
           </div>
           <Line className="mt-1.5" />
           <Line className="mt-1 w-2/3" />
           <div className="mt-2.5 flex justify-end gap-1">
-            <span className="rounded border border-line px-1.5 py-0.5 text-[8px] text-muted">Cancelar</span>
-            <span className="rounded bg-accent px-1.5 py-0.5 text-[8px] font-medium text-on-accent">Eliminar</span>
+            <span className="rounded border border-line px-1.5 py-0.5 text-[8px] text-muted">{tx('Cancelar', 'Cancel')}</span>
+            <span className="rounded bg-accent px-1.5 py-0.5 text-[8px] font-medium text-on-accent">{tx('Eliminar', 'Delete')}</span>
           </div>
         </div>
       </div>
@@ -33,6 +35,7 @@ export function ModalDemo() {
 }
 
 export function PopupDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(3, 1300)
   const open = step >= 1
   return (
@@ -44,7 +47,7 @@ export function PopupDemo() {
           <div className="relative flex w-44 animate-pop overflow-hidden rounded-lg bg-surface shadow-2xl">
             <div className="flex w-12 shrink-0 items-center justify-center bg-accent text-[11px] font-bold text-on-accent">-20%</div>
             <div className="flex-1 p-2">
-              <p className="text-[9px] font-semibold text-ink">¡Oferta de bienvenida!</p>
+              <p className="text-[9px] font-semibold text-ink">{tx('¡Oferta de bienvenida!', 'Welcome offer!')}</p>
               <Line className="mt-1 h-1" />
               <div className="mt-1.5 flex gap-1">
                 <span className="h-4 flex-1 rounded border border-line" />
@@ -62,6 +65,7 @@ export function PopupDemo() {
 }
 
 export function TooltipDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(3, 1200)
   const hover = step >= 1
   return (
@@ -73,7 +77,7 @@ export function TooltipDemo() {
             hover ? 'opacity-100' : 'translate-y-1 opacity-0',
           )}
         >
-          Guardar cambios
+          {tx('Guardar cambios', 'Save changes')}
           <span className="absolute left-1/2 top-full -translate-x-1/2 border-4 border-transparent border-t-ink" />
         </div>
         <span
@@ -91,10 +95,11 @@ export function TooltipDemo() {
 }
 
 export function ToastDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(5, 900)
   const toasts = [
-    { text: 'Cambios guardados', color: 'bg-emerald-500' },
-    { text: 'Mensaje enviado', color: 'bg-accent' },
+    { text: tx('Cambios guardados', 'Changes saved'), color: 'bg-emerald-500' },
+    { text: tx('Mensaje enviado', 'Message sent'), color: 'bg-accent' },
   ]
   return (
     <Screen ref={ref}>
@@ -123,6 +128,7 @@ export function ToastDemo() {
 }
 
 export function DrawerDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(2, 1800)
   const open = step === 1
   return (
@@ -136,7 +142,7 @@ export function DrawerDemo() {
         )}
       >
         <div className="mb-2 flex items-center justify-between">
-          <span className="text-[9px] font-semibold text-ink">Carrito (2)</span>
+          <span className="text-[9px] font-semibold text-ink">{tx('Carrito (2)', 'Cart (2)')}</span>
           <IconX className="size-2.5 text-muted" />
         </div>
         {[0, 1].map((i) => (
@@ -148,13 +154,14 @@ export function DrawerDemo() {
             </div>
           </div>
         ))}
-        <span className="mt-auto rounded bg-accent py-1 text-center text-[8px] font-semibold text-on-accent">Pagar</span>
+        <span className="mt-auto rounded bg-accent py-1 text-center text-[8px] font-semibold text-on-accent">{tx('Pagar', 'Checkout')}</span>
       </aside>
     </Screen>
   )
 }
 
 export function CookieDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(2, 1700)
   const show = step === 1
   return (
@@ -167,8 +174,8 @@ export function CookieDemo() {
         )}
       >
         <span className="text-[11px]">🍪</span>
-        <span className="flex-1 text-[8.5px] leading-tight text-bg">Usamos cookies para mejorar tu experiencia.</span>
-        <span className="rounded bg-accent px-1.5 py-0.5 text-[8px] font-medium text-on-accent">Aceptar</span>
+        <span className="flex-1 text-[8.5px] leading-tight text-bg">{tx('Usamos cookies para mejorar tu experiencia.', 'We use cookies to improve your experience.')}</span>
+        <span className="rounded bg-accent px-1.5 py-0.5 text-[8px] font-medium text-on-accent">{tx('Aceptar', 'Accept')}</span>
       </div>
     </Screen>
   )

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ComponentType, type CSSProperties, type PointerEvent } from 'react'
-import { categories, terms, type Term } from '../data/terms'
+import type { Term } from '../data/terms'
+import { useCatalog } from '../data/catalog'
+import { useUi } from '../i18n'
 import { cn } from '../demos/kit'
 import { IconArrowRight } from './icons'
 import { BadgeW, CheckboxW, DropdownW, InputW, SliderW, ToastW, ToggleW, TooltipW } from './HeroWidgets'
@@ -24,10 +26,12 @@ const items: Item[] = [
   { id: 'dropdown', Widget: DropdownW, pos: { top: '70%', right: '8%' }, rotate: 2, depth: 16 },
 ]
 
-const byId = (id: string) => terms.find((t) => t.id === id)!
 
 export function Hero({ onOpen }: { onOpen: (t: Term) => void }) {
   const section = useRef<HTMLElement>(null)
+  const ui = useUi()
+  const { categories, terms } = useCatalog()
+  const byId = (id: string) => terms.find((t) => t.id === id)!
   const [auto, setAuto] = useState(0)
   const [hover, setHover] = useState<number | null>(null)
   const active = hover ?? auto
@@ -83,7 +87,7 @@ export function Hero({ onOpen }: { onOpen: (t: Term) => void }) {
               <div
                 role="button"
                 tabIndex={0}
-                aria-label={`${t.name}: ver detalle`}
+                aria-label={`${t.name}: ${ui.viewDetail}`}
                 onMouseEnter={() => enter(i)}
                 onMouseLeave={leave}
                 onFocus={() => enter(i)}
@@ -122,8 +126,8 @@ export function Hero({ onOpen }: { onOpen: (t: Term) => void }) {
       {/* Centro */}
       <div className="relative z-0 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-5 pb-12 pt-10 text-center sm:py-16">
         <h1 className="animate-fade-in font-display text-[clamp(2.7rem,11.5vw,6.25rem)] leading-[0.95] xl:text-[clamp(3rem,6vw,6.25rem)]">
-          <span className="sr-only">Glosario de componentes de interfaz</span>
-          <span aria-hidden className="block">Esto se llama</span>
+          <span className="sr-only">{ui.heroSr}</span>
+          <span aria-hidden className="block">{ui.heroLead}</span>
           <span aria-hidden className="relative inline-block pb-3">
             <em key={term.id} className="inline-block animate-word not-italic text-hero-tint">
               {term.name}.
@@ -150,8 +154,8 @@ export function Hero({ onOpen }: { onOpen: (t: Term) => void }) {
         </h1>
 
         <p className="mt-6 max-w-lg text-[15px] font-medium leading-relaxed text-[#f4f2ee]/80 sm:text-lg">
-          El vocabulario de las interfaces, explicado con cada componente en movimiento.
-          <span className="hidden xl:inline"> Pasa el cursor por uno para conocer su nombre.</span>
+          {ui.heroSub}
+          <span className="hidden xl:inline">{ui.heroHint}</span>
         </p>
 
         <div className="mt-8 grid w-full max-w-sm grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:max-w-none sm:gap-3">
@@ -159,7 +163,7 @@ export function Hero({ onOpen }: { onOpen: (t: Term) => void }) {
             href={`#${categories[0].id}`}
             className="group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-on-accent shadow-[0_12px_30px_-10px] shadow-accent transition-transform hover:-translate-y-0.5 sm:px-6"
           >
-            Explorar
+            {ui.explore}
             <IconArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
           </a>
           <button
@@ -167,14 +171,14 @@ export function Hero({ onOpen }: { onOpen: (t: Term) => void }) {
             onClick={() => window.dispatchEvent(new Event('focus-search'))}
             className="inline-flex h-12 items-center justify-center gap-3 rounded-xl border border-white/15 bg-white/5 px-5 text-sm font-medium backdrop-blur transition-colors hover:bg-white/10 sm:px-6"
           >
-            Buscar
+            {ui.search}
             <kbd className="hidden rounded border border-white/20 px-1.5 font-mono text-[11px] text-[#f4f2ee]/60 pointer-fine:inline">/</kbd>
           </button>
         </div>
 
         <p className="mt-8 hidden text-sm font-medium text-white/85 sm:block">
-          {terms.length} componentes <span className="mx-2 text-hero-tint">/</span> {categories.length} categorías{' '}
-          <span className="mx-2 text-hero-tint">/</span> claro y oscuro
+          {terms.length} {ui.components} <span className="mx-2 text-hero-tint">/</span> {categories.length} {ui.categories}{' '}
+          <span className="mx-2 text-hero-tint">/</span> {ui.lightAndDark}
         </p>
 
         {/* Móvil y tablet: el componente que se está nombrando */}
@@ -189,7 +193,7 @@ export function Hero({ onOpen }: { onOpen: (t: Term) => void }) {
             </div>
             <div className="flex items-center justify-between gap-3 px-2 pb-1 pt-2.5">
               <span className="text-sm font-semibold text-ink">{term.name}</span>
-              <span className="text-xs font-medium text-muted">Ver detalle ↗</span>
+              <span className="text-xs font-medium text-muted">{ui.viewDetail} ↗</span>
             </div>
           </button>
           <div className="mt-4 flex justify-center gap-1.5">

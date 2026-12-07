@@ -1,8 +1,10 @@
+import { useTx } from '../i18n'
 import { useLoop } from '../hooks/useLoop'
 import { IconCalendar, IconCheck, IconChevron, IconFile, IconMoon, IconSearch, IconStar, IconSun, IconUpload } from '../components/icons'
 import { Cursor, Line, Screen, Stage, cn } from './kit'
 
 export function SelectDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(4, 1100)
   const open = step === 1 || step === 2
   const options = ['Argentina', 'Colombia', 'Venezuela']
@@ -10,7 +12,7 @@ export function SelectDemo() {
   return (
     <Stage ref={ref} className="items-start pt-3">
       <div className="w-40">
-        <p className="mb-1 text-[10px] font-medium text-ink">País</p>
+        <p className="mb-1 text-[10px] font-medium text-ink">{tx('País', 'Country')}</p>
         <div className="relative">
           <div
             className={cn(
@@ -18,7 +20,7 @@ export function SelectDemo() {
               open ? 'border-accent ring-[3px] ring-accent/15' : 'border-line',
             )}
           >
-            <span className={value ? 'text-ink' : 'text-muted'}>{value ?? 'Selecciona…'}</span>
+            <span className={value ? 'text-ink' : 'text-muted'}>{value ?? tx('Selecciona…', 'Select…')}</span>
             <IconChevron className={cn('size-3 text-muted transition-transform duration-300', open && 'rotate-180')} />
           </div>
           <div
@@ -118,9 +120,10 @@ export function Check({ on }: { on: boolean }) {
 }
 
 export function CheckboxDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(5, 800)
   const count = Math.min(step, 3)
-  const labels = ['Acepto los términos', 'Recibir novedades', 'Recordarme']
+  const labels = [tx('Acepto los términos', 'I accept the terms'), tx('Recibir novedades', 'Get updates'), tx('Recordarme', 'Remember me')]
   return (
     <Stage ref={ref}>
       <div className="space-y-2.5">
@@ -136,8 +139,9 @@ export function CheckboxDemo() {
 }
 
 export function RadioDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(3, 1100)
-  const opts = ['Envío estándar', 'Envío express', 'Retiro en tienda']
+  const opts = [tx('Envío estándar', 'Standard shipping'), tx('Envío express', 'Express shipping'), tx('Retiro en tienda', 'Store pickup')]
   return (
     <Stage ref={ref}>
       <div className="space-y-1.5">
@@ -168,39 +172,41 @@ export function RadioDemo() {
   )
 }
 
-const EMAIL = 'ana@correo.com'
+const EMAIL = 'ana@mail.com'
 
 export function InputDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(EMAIL.length + 12, 120)
   const focused = step >= 2
   const typed = EMAIL.slice(0, Math.max(0, step - 3))
   return (
     <Stage ref={ref}>
       <div className="w-44">
-        <p className="mb-1 text-[10px] font-medium text-ink">Correo electrónico</p>
+        <p className="mb-1 text-[10px] font-medium text-ink">{tx('Correo electrónico', 'Email')}</p>
         <div
           className={cn(
             'flex h-8 items-center rounded-md border bg-surface px-2 text-[11px] transition-[border-color,box-shadow] duration-300',
             focused ? 'border-accent ring-[3px] ring-accent/15' : 'border-line',
           )}
         >
-          {typed ? <span className="text-ink">{typed}</span> : !focused && <span className="text-muted">tu@correo.com</span>}
+          {typed ? <span className="text-ink">{typed}</span> : !focused && <span className="text-muted">{tx('tu@correo.com', 'you@mail.com')}</span>}
           {focused && <span className="ml-px h-3.5 w-px animate-blink bg-accent" />}
         </div>
-        <p className="mt-1 text-[9px] text-muted">Nunca compartiremos tu correo.</p>
+        <p className="mt-1 text-[9px] text-muted">{tx('Nunca compartiremos tu correo.', 'We’ll never share your email.')}</p>
       </div>
     </Stage>
   )
 }
 
 export function SliderDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(4, 1100)
   const v = [25, 70, 45, 90][step]
   return (
     <Stage ref={ref}>
       <div className="w-44">
         <div className="mb-3 flex justify-between text-[10px]">
-          <span className="font-medium text-ink">Volumen</span>
+          <span className="font-medium text-ink">{tx('Volumen', 'Volume')}</span>
           <span className="font-mono tabular-nums text-muted">{v}%</span>
         </div>
         <div className="relative h-1.5 rounded-full bg-ghost">
@@ -220,6 +226,7 @@ export function SliderDemo() {
 }
 
 export function FormDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(6, 750)
   const sent = step >= 4
   return (
@@ -252,10 +259,10 @@ export function FormDemo() {
         >
           {sent ? (
             <>
-              <IconCheck className="size-3" /> Enviado
+              <IconCheck className="size-3" /> {tx('Enviado', 'Sent')}
             </>
           ) : (
-            'Enviar'
+            tx('Enviar', 'Send')
           )}
         </div>
       </div>
@@ -263,9 +270,10 @@ export function FormDemo() {
   )
 }
 
-const QUERY = 'zapatos'
 
 export function SearchDemo() {
+  const tx = useTx()
+  const QUERY = tx('zapatos', 'shoes')
   const { ref, step } = useLoop(QUERY.length + 12, 160)
   const typed = QUERY.slice(0, Math.max(0, step - 2))
   const done = step >= QUERY.length + 3
@@ -279,7 +287,7 @@ export function SearchDemo() {
           )}
         >
           <IconSearch className="size-3 shrink-0 text-muted" />
-          {typed ? <span className="text-ink">{typed}</span> : <span className="text-muted">Buscar productos…</span>}
+          {typed ? <span className="text-ink">{typed}</span> : <span className="text-muted">{tx('Buscar productos…', 'Search products…')}</span>}
           {step >= 2 && !done && <span className="h-3 w-px animate-blink bg-accent" />}
         </div>
         <div className="mt-2 space-y-1.5">
@@ -306,12 +314,13 @@ export function SearchDemo() {
 }
 
 export function ButtonDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(6, 700)
   const active = Math.floor(step / 2)
   const pressed = step % 2 === 1
   const variants = [
-    { label: 'Primario', code: 'primary', idle: 'bg-accent text-on-accent shadow-md shadow-accent/30', hover: 'bg-accent text-on-accent shadow-lg shadow-accent/50 brightness-110' },
-    { label: 'Secundario', code: 'secondary', idle: 'border border-accent/50 bg-surface text-accent', hover: 'border border-accent bg-accent-soft text-accent' },
+    { label: tx('Primario', 'Primary'), code: 'primary', idle: 'bg-accent text-on-accent shadow-md shadow-accent/30', hover: 'bg-accent text-on-accent shadow-lg shadow-accent/50 brightness-110' },
+    { label: tx('Secundario', 'Secondary'), code: 'secondary', idle: 'border border-accent/50 bg-surface text-accent', hover: 'border border-accent bg-accent-soft text-accent' },
     { label: 'Ghost', code: 'ghost', idle: 'text-accent', hover: 'bg-accent-soft text-accent' },
   ]
   return (
@@ -343,13 +352,14 @@ export function ButtonDemo() {
 }
 
 export function DatePickerDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(5, 900)
   const open = step >= 1 && step <= 3
-  const value = step === 4 ? '18/12/2026' : null
+  const value = step === 4 ? tx('18/12/2026', '12/18/2026') : null
   return (
     <Stage ref={ref} className="items-start gap-2 pt-1">
       <div className="w-28 pt-1">
-        <p className="mb-1 text-[10px] font-medium text-ink">Fecha</p>
+        <p className="mb-1 text-[10px] font-medium text-ink">{tx('Fecha', 'Date')}</p>
         <div
           className={cn(
             'flex h-7 items-center gap-1.5 rounded-md border bg-surface px-2 text-[10px] transition-[border-color,box-shadow] duration-300',
@@ -357,7 +367,7 @@ export function DatePickerDemo() {
           )}
         >
           <IconCalendar className="size-3 shrink-0 text-muted" />
-          <span className={value ? 'text-ink' : 'text-muted'}>{value ?? 'dd/mm/aaaa'}</span>
+          <span className={value ? 'text-ink' : 'text-muted'}>{value ?? tx('dd/mm/aaaa', 'mm/dd/yyyy')}</span>
         </div>
       </div>
       <div
@@ -368,11 +378,11 @@ export function DatePickerDemo() {
       >
         <div className="mb-1 flex items-center justify-between px-0.5 text-[8px] font-semibold text-ink">
           <IconChevron className="size-2.5 rotate-90 text-muted" />
-          Diciembre 2026
+          {tx('Diciembre 2026', 'December 2026')}
           <IconChevron className="size-2.5 -rotate-90 text-muted" />
         </div>
         <div className="grid grid-cols-7 gap-px text-center text-[6.5px]">
-          {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, i) => (
+          {(tx('LMMJVSD', 'MTWTFSS')).split('').map((d, i) => (
             <span key={i} className="py-0.5 font-semibold text-muted">{d}</span>
           ))}
           <span />
@@ -394,6 +404,7 @@ export function DatePickerDemo() {
 }
 
 export function UploadDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(6, 800)
   const over = step === 1
   const dropped = step >= 2
@@ -409,7 +420,7 @@ export function UploadDemo() {
         >
           <IconUpload className={cn('size-4 transition-colors', over ? 'text-accent' : 'text-muted')} />
           <span className="text-[9px] text-muted">
-            <b className="font-semibold text-accent">Elige un archivo</b> o arrástralo
+            <b className="font-semibold text-accent">{tx('Elige un archivo', 'Choose a file')}</b> {tx('o arrástralo', 'or drag it here')}
           </span>
         </div>
         <span
@@ -419,7 +430,7 @@ export function UploadDemo() {
           )}
         >
           <IconFile className="size-2.5 text-accent" />
-          informe.pdf
+          {tx('informe.pdf', 'report.pdf')}
         </span>
         <div
           className={cn(
@@ -430,7 +441,7 @@ export function UploadDemo() {
           <IconFile className="size-3.5 shrink-0 text-accent" />
           <div className="flex-1">
             <div className="flex justify-between text-[8px]">
-              <span className="font-medium text-ink">informe.pdf</span>
+              <span className="font-medium text-ink">{tx('informe.pdf', 'report.pdf')}</span>
               <span className="font-mono text-muted">{pct}%</span>
             </div>
             <div className="mt-1 h-1 rounded-full bg-ghost">
@@ -450,6 +461,7 @@ export function UploadDemo() {
 const CITIES = ['Caracas', 'Cartagena', 'Cali']
 
 export function AutocompleteDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(8, 650)
   const q = ['', 'C', 'Ca', 'Ca', 'Ca', 'Cartagena', 'Cartagena', 'Cartagena'][step]
   const focused = step >= 1 && step <= 4
@@ -458,7 +470,7 @@ export function AutocompleteDemo() {
   return (
     <Stage ref={ref} className="items-start pt-3">
       <div className="w-44">
-        <p className="mb-1 text-[10px] font-medium text-ink">Ciudad</p>
+        <p className="mb-1 text-[10px] font-medium text-ink">{tx('Ciudad', 'City')}</p>
         <div className="relative">
           <div
             className={cn(
@@ -467,7 +479,7 @@ export function AutocompleteDemo() {
             )}
           >
             <IconSearch className="size-3 shrink-0 text-muted" />
-            {q ? <span className="text-ink">{q}</span> : <span className="text-muted">Escribe una ciudad…</span>}
+            {q ? <span className="text-ink">{q}</span> : <span className="text-muted">{tx('Escribe una ciudad…', 'Type a city…')}</span>}
             {focused && <span className="-ml-1 h-3 w-px animate-blink bg-accent" />}
           </div>
           <div
@@ -490,12 +502,13 @@ export function AutocompleteDemo() {
 }
 
 export function RatingDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(8, 420)
   const r = Math.min(step, 4)
-  const labels = ['', 'Malo', 'Regular', 'Bueno', 'Muy bueno']
+  const labels = ['', tx('Malo', 'Bad'), tx('Regular', 'Okay'), tx('Bueno', 'Good'), tx('Muy bueno', 'Very good')]
   return (
     <Stage ref={ref} className="flex-col gap-2">
-      <p className="text-[11px] font-semibold text-ink">¿Qué te pareció?</p>
+      <p className="text-[11px] font-semibold text-ink">{tx('¿Qué te pareció?', 'How was it?')}</p>
       <div className="flex gap-1">
         {[1, 2, 3, 4, 5].map((n) => (
           <IconStar
@@ -504,20 +517,21 @@ export function RatingDemo() {
           />
         ))}
       </div>
-      <p className="h-3 font-mono text-[10px] text-muted">{r ? `${r},0 · ${labels[r]}` : ''}</p>
+      <p className="h-3 font-mono text-[10px] text-muted">{r ? `${r}${tx(',0', '.0')} · ${labels[r]}` : ''}</p>
     </Stage>
   )
 }
 
 export function ChipsDemo() {
+  const tx = useTx()
   const { ref, step } = useLoop(5, 900)
-  const chips = ['Diseño', 'Código', 'Marketing', 'UX', 'Datos']
+  const chips = [tx('Diseño', 'Design'), tx('Código', 'Code'), 'Marketing', 'UX', tx('Datos', 'Data')]
   const selected = [[], [0], [0, 1], [0, 1, 3], [1, 3]][step]
   const n = selected.length
   return (
     <Stage ref={ref}>
       <div className="w-56">
-        <p className="mb-2 text-[10px] font-medium text-ink">Filtrar por tema</p>
+        <p className="mb-2 text-[10px] font-medium text-ink">{tx('Filtrar por tema', 'Filter by topic')}</p>
         <div className="flex flex-wrap gap-1.5">
           {chips.map((c, i) => {
             const on = selected.includes(i)
@@ -539,7 +553,7 @@ export function ChipsDemo() {
             )
           })}
         </div>
-        <p className="mt-2.5 font-mono text-[9px] text-muted">{n ? `${n} filtro${n > 1 ? 's' : ''} activo${n > 1 ? 's' : ''}` : 'Sin filtros'}</p>
+        <p className="mt-2.5 font-mono text-[9px] text-muted">{n ? tx(`${n} filtro${n > 1 ? 's' : ''} activo${n > 1 ? 's' : ''}`, `${n} active filter${n > 1 ? 's' : ''}`) : tx('Sin filtros', 'No filters')}</p>
       </div>
     </Stage>
   )
