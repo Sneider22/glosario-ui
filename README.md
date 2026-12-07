@@ -1,6 +1,6 @@
 <div align="center">
 
-# Glosario de componentes UI
+# Glosario de Componentes UI
 
 Glosario visual de los componentes que forman una interfaz web, cada uno con su nombre, una descripción breve y una demostración animada. Disponible en español e inglés.
 
