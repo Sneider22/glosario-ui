@@ -4,12 +4,12 @@
 
 Glosario visual de los componentes que forman una interfaz web, cada uno con su nombre, una descripción breve y una demostración animada. Disponible en español e inglés.
 
-[![Ver sitio](https://img.shields.io/badge/Ver_sitio-glosario--ui-4169E1?style=for-the-badge&logo=vercel&logoColor=white)](https://glosario-ui.vercel.app)
+[![Ver sitio](docs/badges/ver-sitio-glosario-ui.svg)](https://glosario-ui.vercel.app)
 
-![React](https://img.shields.io/badge/React_19-0D233A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-0D233A?style=for-the-badge&logo=typescript&logoColor=3178C6)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-0D233A?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8)
-![Vite](https://img.shields.io/badge/Vite-0D233A?style=for-the-badge&logo=vite&logoColor=A78BFA)
+![React](docs/badges/react-19.svg)
+![TypeScript](docs/badges/typescript.svg)
+![Tailwind CSS](docs/badges/tailwind-css-4.svg)
+![Vite](docs/badges/vite.svg)
 
 <br />
 
@@ -102,4 +102,4 @@ Para añadir un término nuevo basta con crear su demostración en la carpeta `s
 
 Desarrollado por **Sneider Araque**.
 
-[![GitHub](https://img.shields.io/badge/GitHub-Sneider22-0D233A?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Sneider22)
+[![GitHub](docs/badges/github-sneider22.svg)](https://github.com/Sneider22)
